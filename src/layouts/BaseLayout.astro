@@ -181,6 +181,16 @@ const resolvedFooterLinks = footerLinks ?? defaultFooterLinks;
                 });
             });
 
+            const navMenu = document.querySelector('details.nav-menu');
+            const closeNavMenu = () => navMenu?.removeAttribute('open');
+
+            document.addEventListener('click', function(e) {
+                if (!navMenu?.contains(e.target)) closeNavMenu();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeNavMenu();
+            });
+
             // Add scroll effect to header
             let lastScrollTop = 0;
             const header = document.querySelector('.header');
@@ -190,6 +200,7 @@ const resolvedFooterLinks = footerLinks ?? defaultFooterLinks;
 
                 if (header) {
                     if (scrollTop > lastScrollTop && scrollTop > 100) {
+                        closeNavMenu();
                         header.style.transform = 'translateY(-100%)';
                     } else {
                         header.style.transform = 'translateY(0)';
@@ -315,6 +326,9 @@ body {
     top: 100%;
     right: 0;
     min-width: 200px;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.5rem;
     background: #ffffff;
     border: 1px solid #e5e7eb;
